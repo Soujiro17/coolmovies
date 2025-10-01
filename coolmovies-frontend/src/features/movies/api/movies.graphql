@@ -1,0 +1,12 @@
+query AllMovies {
+  allMovies {
+    nodes {
+      id
+      title
+      imgUrl
+      releaseDate
+      movieDirectorId
+      userCreatorId
+    }
+  }
+}
