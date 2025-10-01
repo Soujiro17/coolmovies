@@ -1,8 +1,8 @@
 import type { NextPage } from 'next';
-import { Example } from '../features/example/';
+import { Movies } from '../features/movies';
 
 const Home: NextPage = () => {
-  return <Example />;
+  return <Movies />;
 };
 
 export default Home;
