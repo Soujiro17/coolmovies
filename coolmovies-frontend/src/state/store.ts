@@ -2,9 +2,11 @@ import { configureStore } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 import { combineEpics, createEpicMiddleware } from 'redux-observable';
 import { CreateStoreOptions } from './types';
-import { exampleEpics, exampleReducer } from '../features/example/state';
 
-const rootEpic = combineEpics<any, any, RootState>(exampleEpics);
+import { exampleEpics, exampleReducer } from '../features/example/state';
+import { moviesEpics, moviesReducer } from '../features/movies/state';
+
+const rootEpic = combineEpics<any, any, RootState>(exampleEpics, moviesEpics);
 
 export const createStore = ({ epicDependencies }: CreateStoreOptions) => {
   const epicMiddleware = createEpicMiddleware({
@@ -16,6 +18,7 @@ export const createStore = ({ epicDependencies }: CreateStoreOptions) => {
       getDefaultMiddleware().concat(epicMiddleware),
     reducer: {
       example: exampleReducer,
+      movies: moviesReducer
     },
   });
 
