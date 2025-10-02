@@ -1,45 +1,45 @@
 import { css } from "@emotion/react";
 import { useRouter } from "next/router";
-import { memo, useMemo } from "react";
+import { memo } from "react";
 import MoviesLayout from "../layouts/MoviesLayout";
-import { useAppSelector } from "../../../state";
 import Image from "next/image";
 import { Container, Rating, Typography } from "@mui/material";
+import { MovieReviews } from "../components";
+import { useMovieQuery } from "../../../generated/graphql";
 
 const MovieDetail = () => {
   const router = useRouter();
-  const movieState = useAppSelector((state) => state.movies);
 
   const { id } = router.query;
 
-  const movie = useMemo(() => {
-    if (!id || Array.isArray(id)) return null;
+  const { data: movie, loading, error } = useMovieQuery({
+    variables: { id }
+  });
 
-    const movie =
-      movieState.movies?.find((m) => typeof m !== "string" && m.id === id) ||
-      null;
+  if(!id || Array.isArray(id)) return <MoviesLayout><Typography>No movie ID provided</Typography></MoviesLayout>
 
-    if (typeof movie === "string") return null;
+  if (loading) return <MoviesLayout><Typography>Loading...</Typography></MoviesLayout>
+  if (error) return <MoviesLayout><Typography color="error">Error! {error.message}</Typography></MoviesLayout>
 
-    return movie;
-  }, [id, movieState.movies]);
+  if (!movie?.movieById) return null;
 
-  if (!movie) return null;
+  const { title, releaseDate, imgUrl, movieReviewsByMovieId } = movie.movieById;
+  const { nodes: reviews } = movieReviewsByMovieId;
 
   return (
     <MoviesLayout>
       <Container>
         <div css={styles.movieDetail}>
           <Image
-            src={movie.imgUrl}
-            alt={movie?.title || "No title"}
+            src={imgUrl}
+            alt={title || "No title"}
             width={400}
             height={550}
           />
           <div>
-            <Typography variant="h2">{movie.title}</Typography>
+            <Typography variant="h2">{title}</Typography>
             <Typography variant="subtitle1" css={styles.movieItemReleaseDate}>
-              {movie.releaseDate}
+              {releaseDate}
             </Typography>
             <Rating size="small" name="read-only" value={4} readOnly />
         <Typography mt={4} variant="body1">
@@ -47,6 +47,17 @@ const MovieDetail = () => {
         </Typography>
           </div>
         </div>
+        <MovieReviews
+          movieId={id}
+          reviews={reviews
+            .filter((r): r is NonNullable<typeof r> => r !== null)
+            .map((r) => ({
+              ...r,
+              userByUserReviewerId: r.userByUserReviewerId
+                ? { id: (r.userByUserReviewerId as any).id, name: r.userByUserReviewerId.name }
+                : undefined,
+            }))}
+        />
       </Container>
     </MoviesLayout>
   );

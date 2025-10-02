@@ -1,6 +1,6 @@
 import { memo } from 'react';
-import MoviesList from '../components/MoviesList';
 import MoviesLayout from '../layouts/MoviesLayout';
+import { MoviesList } from '../components';
 
 const Movies = () => {
   return (

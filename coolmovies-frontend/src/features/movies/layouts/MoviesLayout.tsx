@@ -1,32 +1,46 @@
 import { css } from "@emotion/react";
-import { Paper, Typography } from "@mui/material";
+import { createTheme, Paper, ThemeProvider, Typography } from "@mui/material";
 import Link from "next/link";
-import React, { FC, memo, PropsWithChildren } from "react";
-
-const primary = "#2b2b2b";
-
+import React, { FC, memo, PropsWithChildren, useEffect, useMemo } from "react";
+import { useAppDispatch, useAppSelector } from "../../../state";
+import { uiActions } from "../../../shared/state/ui";
 interface MoviesLayoutProps {
   title?: string;
 }
 
 const MoviesLayout: FC<PropsWithChildren<MoviesLayoutProps>> = ({ children, title }) => {
+  const dispatch = useAppDispatch();
+  const uiStore = useAppSelector((state) => state.ui)
+
+  const theme = useMemo(() => createTheme(uiStore.theme), [uiStore.theme])
+
+  useEffect(() => {
+    dispatch(uiActions.initTheme())
+  }, [dispatch])
+
+
   return (
-    <div css={styles.root}>
-      <Paper elevation={3} css={styles.navBar}>
-        <Typography>{"EcoPortal"}</Typography>
-        <Link href="/" css={{color:'#fff'}}>Home</Link>
-      </Paper>
+    <ThemeProvider theme={theme}>
+      <div css={styles.root}>
+        <Paper elevation={3} css={(t) => css({
+          ...styles.navBar,
+          background: theme.palette.primary.dark,
+        })}>
+          <Typography>{"EcoPortal"}</Typography>
+          <Link href="/" css={{color:'#fff'}}>Home</Link>
+        </Paper>
 
-      <div css={styles.body}>
-        {title && (
-          <Typography variant={"h1"} css={styles.heading}>
-            {title}
-          </Typography>
-        )}
+        <div css={styles.body}>
+          {title && (
+            <Typography variant={"h1"} css={styles.heading}>
+              {title}
+            </Typography>
+          )}
 
-        {children}
+          {children}
+        </div>
       </div>
-    </div>
+    </ThemeProvider>
   );
 };
 
@@ -38,8 +52,7 @@ const styles = {
     flexDirection: "column",
     alignItems: "center",
   }),
-  navBar: css({
-    background: primary,
+  navBar: {
     height: 50,
     alignSelf: "stretch",
     display: "flex",
@@ -50,7 +63,7 @@ const styles = {
     p: {
       color: "white",
     },
-  }),
+  },
   body: css({
     alignSelf: "stretch",
     padding: 32,
