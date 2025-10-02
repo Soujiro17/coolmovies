@@ -17,9 +17,9 @@ const initialState: UIState = {
   theme: {
     palette: {
       primary: {
-        main: '#27a31c',
-        light: '#38cc4c',
-        dark: '#276b12',
+        main: '#0a7f00',
+        light: '#0a7f00',
+        dark: '#0a7f00',
         contrastText: '#f0f0f0',
       },
       secondary: {

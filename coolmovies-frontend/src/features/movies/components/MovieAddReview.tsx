@@ -60,14 +60,15 @@ const MovieAddReview: FC<MovieAddReviewProps> = ({ movieId }) => {
       <div css={styles.movieAddReviewHeader}>
         <TextField
           id="outlined-basic"
-          label="Title"
+          label="Review Title"
           variant="outlined"
+          name="review-title"
           fullWidth
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <Rating
-          name="movie-rating"
+          name="review-movie-rating"
           value={rating}
           onChange={(event, newValue) => {
             setRating(newValue || 0);
@@ -77,6 +78,8 @@ const MovieAddReview: FC<MovieAddReviewProps> = ({ movieId }) => {
       <TextField
         id="outlined-multiline-flexible"
         placeholder="Write your review..."
+        label="Review Body"
+        name="review-body"
         fullWidth
         multiline
         minRows={2}
@@ -98,7 +101,7 @@ const MovieAddReview: FC<MovieAddReviewProps> = ({ movieId }) => {
         autoHideDuration={6000}
         onClose={() => setSnackbar({ ...snackbar, open: false })}
         message={snackbar.message}
-        
+
       />
     </div>
   );
