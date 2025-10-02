@@ -5,8 +5,9 @@ import { CreateStoreOptions } from './types';
 
 import { exampleEpics, exampleReducer } from '../features/example/state';
 import { moviesEpics, moviesReducer } from '../features/movies/state';
+import { uiEpics, uiReducer } from '../shared/state/ui';
 
-const rootEpic = combineEpics<any, any, RootState>(exampleEpics, moviesEpics);
+const rootEpic = combineEpics<any, any, RootState>(exampleEpics, moviesEpics, uiEpics);
 
 export const createStore = ({ epicDependencies }: CreateStoreOptions) => {
   const epicMiddleware = createEpicMiddleware({
@@ -18,7 +19,8 @@ export const createStore = ({ epicDependencies }: CreateStoreOptions) => {
       getDefaultMiddleware().concat(epicMiddleware),
     reducer: {
       example: exampleReducer,
-      movies: moviesReducer
+      movies: moviesReducer,
+      ui: uiReducer
     },
   });
 
