@@ -10,6 +10,7 @@ import { ApolloClient, ApolloProvider, InMemoryCache } from '@apollo/client';
 const App: FC<AppProps> = ({ Component, pageProps }) => {
   const [store, setStore] = useState<EnhancedStore | null>(null);
   const [client, setClient] = useState<ApolloClient<any> | null>(null);
+
   React.useEffect(() => {
     const client = new ApolloClient({
       cache: new InMemoryCache(),
@@ -20,7 +21,9 @@ const App: FC<AppProps> = ({ Component, pageProps }) => {
     setStore(store);
     setClient(client);
   }, []);
+
   if (!store || !client) return <>{'Loading...'}</>;
+
   return (
     <>
       <Head>
@@ -31,7 +34,7 @@ const App: FC<AppProps> = ({ Component, pageProps }) => {
       </Head>
       <ReduxProvider store={store}>
         <ApolloProvider client={client}>
-          <Component {...pageProps} />
+            <Component {...pageProps} />
         </ApolloProvider>
       </ReduxProvider>
     </>
