@@ -10,7 +10,7 @@ interface MovieCardProps {
   releaseDate: string;
   description?: string;
   id: string;
-  rating: number;
+  // rating: number;
 }
 
 const MovieCard: FC<MovieCardProps> = ({
@@ -19,7 +19,7 @@ const MovieCard: FC<MovieCardProps> = ({
   releaseDate,
   description = "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Maiores sint ex, fuga perferendis quas error hic qui debitis labore nisi repellat similique et deserunt eaque odio assumenda optio delectus officia.",
   id,
-  rating,
+  // rating,
 }) => {
   return (
     <div key={id} css={styles.movieItem}>
@@ -44,7 +44,7 @@ const MovieCard: FC<MovieCardProps> = ({
           <Typography variant="subtitle2" css={styles.movieItemReleaseDate}>
             {releaseDate}
           </Typography>
-          <Rating size="small" name="read-only" value={rating} readOnly />
+          {/* <Rating size="small" name="read-only" value={rating} readOnly /> */}
         </div>
         <Typography variant="body2" css={styles.movieItemDescription}>
           {description}
