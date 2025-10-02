@@ -1,0 +1,29 @@
+mutation CreateMovieReview(
+  $title: String!
+  $movieId: UUID!
+  $userReviewerId: UUID!
+  $body: String
+  $rating: Int
+) {
+  createMovieReview(
+    input: {
+      movieReview: {
+        title: $title
+        movieId: $movieId
+        userReviewerId: $userReviewerId
+        body: $body
+        rating: $rating
+      }
+    }
+  ) {
+    movieReview {
+      body
+      id
+      rating
+      title
+      userByUserReviewerId {
+        name
+      }
+    }
+  }
+}

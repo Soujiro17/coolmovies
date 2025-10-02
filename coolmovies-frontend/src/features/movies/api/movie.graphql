@@ -1,0 +1,25 @@
+query Movie($id: UUID!) {
+  movieById(id: $id) {
+    id
+    imgUrl
+    title
+    releaseDate
+    movieDirectorByMovieDirectorId {
+      age
+      id
+      name
+    }
+    movieReviewsByMovieId(orderBy: PRIMARY_KEY_ASC) {
+      totalCount
+      nodes {
+        body
+        id
+        rating
+        title
+        userByUserReviewerId {
+          name
+        }
+      }
+    }
+  }
+}
